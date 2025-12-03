@@ -3,32 +3,27 @@
 <head>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>Micro-Planner Dark Mode Form</title>
+    <title>Micro-Planner Parametric Design</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-    <script>
-        tailwind.config = {
-            darkMode: "class", // Habilita modo oscuro basado en clase html
-            theme: {
-                extend: {
-                    colors: {
-                        "primary": "#13ec5b",
-                        "background-light": "#f6f8f6",
-                        "background-dark": "#102216",
-                    },
-                    fontFamily: {
-                        "display": ["Inter", "sans-serif"]
-                    },
-                    borderRadius: {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                },
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#13ec13",
+              "background-light": "#f6f8f6",
+              "background-dark": "#102210",
             },
-        }
+            fontFamily: {
+              "display": ["Space Grotesk", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
     </script>
     <style>
         .material-symbols-outlined {
@@ -45,233 +40,239 @@
         }
     </style>
 </head>
-<body class="bg-background-light dark:bg-background-dark font-display transition-colors duration-300">
-    <div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
-        <div class="layout-container flex h-full grow flex-col">
-            <div class="px-4 md:px-20 lg:px-40 flex flex-1 justify-center py-10 sm:py-20">
-                <div class="layout-content-container flex flex-col max-w-[960px] flex-1">
+<body class="bg-background-light dark:bg-background-dark font-display text-[#EAEAEA]">
+<div class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+    <div class="layout-container flex h-full grow flex-col">
+        <div class="px-4 sm:px-10 md:px-20 lg:px-40 flex flex-1 justify-center py-5">
+            <div class="layout-content-container flex flex-col w-full max-w-[960px] flex-1">
+                
+                <!-- Header -->
+                <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#234823] px-10 py-3">
+                    <div class="flex items-center gap-4 text-white">
+                        <div class="size-5 text-primary">
+                            <svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                                <path clip-rule="evenodd" d="M24 18.4228L42 11.475V34.3663C42 34.7796 41.7457 35.1504 41.3601 35.2992L24 42V18.4228Z" fill-rule="evenodd"></path>
+                                <path clip-rule="evenodd" d="M24 8.18819L33.4123 11.574L24 15.2071L14.5877 11.574L24 8.18819ZM9 15.8487L21 20.4805V37.6263L9 32.9945V15.8487ZM27 37.6263V20.4805L39 15.8487V32.9945L27 37.6263ZM25.354 2.29885C24.4788 1.98402 23.5212 1.98402 22.646 2.29885L4.98454 8.65208C3.7939 9.08038 3 10.2097 3 11.475V34.3663C3 36.0196 4.01719 37.5026 5.55962 38.098L22.9197 44.7987C23.6149 45.0671 24.3851 45.0671 25.0803 44.7987L42.4404 38.098C43.9828 37.5026 45 36.0196 45 34.3663V11.475C45 10.2097 44.2061 9.08038 43.0155 8.65208L25.354 2.29885Z" fill-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">Micro-Planner</h2>
+                    </div>
+                </header>
+
+                <main class="flex flex-col items-center px-4 py-8 sm:px-6 md:px-8">
+                    <h1 class="text-white tracking-tight text-[32px] font-bold leading-tight text-center pb-8 pt-6">Micro-Planner: Optimización Paramétrica</h1>
                     
-                    <!-- Page Heading -->
-                    <div class="flex flex-wrap justify-center text-center gap-3 p-4">
-                        <p class="text-slate-900 dark:text-white text-4xl font-black leading-tight tracking-[-0.033em] min-w-72">Micro-Planner: Optimiza tu Espacio</p>
-                    </div>
+                    <div class="flex w-full max-w-lg flex-col items-stretch gap-6">
+                        
+                        <!-- Input Área -->
+                        <label class="flex flex-col w-full">
+                            <p class="text-white text-base font-medium leading-normal pb-2">Área Total (m²)</p>
+                            <input id="areaInput" type="number" min="5" max="200" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border border-[#326732] bg-[#193319] focus:border-primary h-14 placeholder:text-[#92c992] p-[15px] text-base font-normal leading-normal" placeholder="ej. 40" />
+                        </label>
 
-                    <!-- Form Section -->
-                    <div class="flex flex-col items-center gap-6 mt-8">
-                        <!-- Área Input -->
-                        <div class="w-full max-w-[480px] px-4 py-3">
-                            <label class="flex flex-col min-w-40 flex-1">
-                                <p class="text-slate-600 dark:text-white text-base font-medium leading-normal pb-2">Área Total (m²)</p>
-                                <input id="areaInput" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-white focus:outline-0 focus:ring-0 border border-slate-300 dark:border-[#326744] bg-white dark:bg-[#193322] focus:border-primary dark:focus:border-[#326744] h-14 placeholder:text-slate-400 dark:placeholder:text-[#92c9a4] p-[15px] text-base font-normal leading-normal" placeholder="Ej: 35" type="number" min="1"/>
-                            </label>
-                        </div>
-
-                        <!-- Funciones Selection -->
-                        <div class="w-full max-w-[480px] px-4 py-3">
-                            <p class="text-slate-600 dark:text-white text-base font-medium leading-normal pb-2">Funciones Requeridas (mínimo 2)</p>
-                            <div id="functionsContainer" class="flex gap-3 p-3 flex-wrap pr-4 rounded-lg border border-slate-300 dark:border-[#326744] bg-white dark:bg-[#193322]">
-                                <!-- Los botones tienen atributos data-selected para gestionar el estado -->
-                                
-                                <button data-function="Dormir" data-selected="true" class="function-btn flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-slate-200 dark:bg-[#23482f] pl-4 pr-2 transition-all">
-                                    <p class="text-slate-800 dark:text-white text-sm font-medium leading-normal pointer-events-none">Dormir</p>
-                                    <span class="material-symbols-outlined text-slate-800 dark:text-white pointer-events-none">close</span>
-                                </button>
-
-                                <button data-function="Estudiar" data-selected="true" class="function-btn flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-slate-200 dark:bg-[#23482f] pl-4 pr-2 transition-all">
-                                    <p class="text-slate-800 dark:text-white text-sm font-medium leading-normal pointer-events-none">Estudiar</p>
-                                    <span class="material-symbols-outlined text-slate-800 dark:text-white pointer-events-none">close</span>
-                                </button>
-
-                                <button data-function="Cocinar" data-selected="false" class="function-btn flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-transparent border border-slate-300 dark:border-[#326744] pl-4 pr-2 transition-all">
-                                    <p class="text-slate-800 dark:text-white text-sm font-medium leading-normal pointer-events-none">Cocinar</p>
-                                    <span class="material-symbols-outlined text-slate-800 dark:text-white pointer-events-none">add</span>
-                                </button>
-
-                                <button data-function="Comer" data-selected="false" class="function-btn flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-transparent border border-slate-300 dark:border-[#326744] pl-4 pr-2 transition-all">
-                                    <p class="text-slate-800 dark:text-white text-sm font-medium leading-normal pointer-events-none">Comer</p>
-                                    <span class="material-symbols-outlined text-slate-800 dark:text-white pointer-events-none">add</span>
-                                </button>
-                                
-                                <button data-function="Ejercitar" data-selected="false" class="function-btn flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-transparent border border-slate-300 dark:border-[#326744] pl-4 pr-2 transition-all">
-                                    <p class="text-slate-800 dark:text-white text-sm font-medium leading-normal pointer-events-none">Ejercitar</p>
-                                    <span class="material-symbols-outlined text-slate-800 dark:text-white pointer-events-none">add</span>
-                                </button>
+                        <!-- Selector de Funciones -->
+                        <div class="flex flex-col w-full">
+                            <p class="text-white text-base font-medium leading-normal pb-2">Funciones Requeridas (mínimo 2)</p>
+                            <!-- Contenedor dinámico de botones -->
+                            <div id="functionsContainer" class="flex gap-3 p-3 flex-wrap pr-4 border border-dashed border-[#326732] rounded-lg bg-[#193319]/50 min-h-14 items-center">
+                                <!-- Los botones se generarán con JS -->
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Action Button -->
-                    <div class="flex px-4 py-8 justify-center">
-                        <button id="generateBtn" class="flex min-w-[84px] w-full max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-primary text-background-dark text-base font-bold leading-normal tracking-[0.015em] hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed">
-                            <span class="truncate">Generar Solución Concepto</span>
-                        </button>
-                    </div>
-
-                    <!-- Results Container -->
-                    <div class="flex flex-col p-4 mt-8">
-                        <div id="resultsContainer" class="flex flex-col items-center gap-6 rounded-xl border-2 border-dashed border-slate-300 dark:border-[#326744] px-6 py-14 bg-slate-50 dark:bg-[#132a1c]">
-                            
-                            <!-- Estado Inicial -->
-                            <div id="emptyState" class="flex max-w-[480px] flex-col items-center gap-2">
-                                <p class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] max-w-[480px] text-center">Resultados de Diseño Conceptual</p>
-                                <p class="text-slate-600 dark:text-white text-sm font-normal leading-normal max-w-[480px] text-center">Los resultados de la IA aparecerán aquí una vez que se genere una solución.</p>
-                            </div>
-
+                        <!-- Botón Generar -->
+                        <div class="flex py-3 justify-center">
+                            <button id="generateBtn" class="flex min-w-[84px] w-full max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-primary text-background-dark text-base font-bold leading-normal tracking-[0.015em] hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed">
+                                <span class="truncate">Generar Análisis Conceptual Único</span>
+                            </button>
                         </div>
                     </div>
-                </div>
+
+                    <!-- Resultados -->
+                    <div class="w-full mt-12 border border-[#234823] rounded-xl bg-[#193319]/30 p-6">
+                        <h2 class="text-xl font-bold text-center text-white mb-4">Resultados del Análisis Paramétrico</h2>
+                        <div id="resultsContent" class="flex flex-col items-center justify-center text-center text-[#92c992] min-h-60">
+                            <!-- Estado inicial -->
+                            <span class="material-symbols-outlined text-6xl text-primary/50 mb-4">space_dashboard</span>
+                            <p class="max-w-md">La solución arquitectónica única, generada a partir de sus parámetros, se mostrará aquí.</p>
+                        </div>
+                    </div>
+                </main>
             </div>
         </div>
     </div>
+</div>
 
-    <!-- Script JavaScript Funcional -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const areaInput = document.getElementById('areaInput');
-            const generateBtn = document.getElementById('generateBtn');
-            const resultsContainer = document.getElementById('resultsContainer');
-            const functionBtns = document.querySelectorAll('.function-btn');
+<script>
+    // --- ESTADO Y DATOS ---
+    const allFunctions = [
+        "Dormir", "Estudiar", "Cocinar", "Comer", "Recibir Visitas", "Trabajar", "Ejercitarse", "Almacenar"
+    ];
+    
+    // Estado inicial: algunas funciones seleccionadas por defecto
+    let selectedFunctions = ["Dormir", "Estudiar"]; 
 
-            // 1. Lógica para selección de botones de Funciones
-            functionBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const isSelected = btn.getAttribute('data-selected') === 'true';
-                    const newState = !isSelected;
-                    btn.setAttribute('data-selected', newState);
-                    
-                    const icon = btn.querySelector('.material-symbols-outlined');
-                    
-                    if (newState) {
-                        // Estilo Seleccionado
-                        btn.classList.remove('bg-transparent', 'border');
-                        btn.classList.add('bg-slate-200', 'dark:bg-[#23482f]');
-                        icon.textContent = 'close';
-                    } else {
-                        // Estilo Deseleccionado
-                        btn.classList.add('bg-transparent', 'border');
-                        btn.classList.remove('bg-slate-200', 'dark:bg-[#23482f]');
-                        icon.textContent = 'add';
-                    }
-                });
-            });
+    // Referencias al DOM
+    const areaInput = document.getElementById('areaInput');
+    const functionsContainer = document.getElementById('functionsContainer');
+    const generateBtn = document.getElementById('generateBtn');
+    const resultsContent = document.getElementById('resultsContent');
 
-            // 2. Lógica del Botón Generar
-            generateBtn.addEventListener('click', () => {
-                // Capturar datos
-                const area = parseFloat(areaInput.value);
-                
-                // Obtener funciones seleccionadas
-                const selectedFunctions = Array.from(functionBtns)
-                    .filter(btn => btn.getAttribute('data-selected') === 'true')
-                    .map(btn => btn.getAttribute('data-function'));
+    // --- FUNCIONES DE INTERFAZ ---
 
-                // Validación simple
-                if (!area || area <= 0) {
-                    alert("Por favor, introduce un área válida en m².");
-                    return;
-                }
-                if (selectedFunctions.length < 2) {
-                    alert("Por favor, selecciona al menos 2 funciones para optimizar.");
-                    return;
-                }
+    function renderFunctions() {
+        functionsContainer.innerHTML = ''; // Limpiar contenedor
 
-                // Mostrar estado de carga (Simulando "Pensando...")
-                resultsContainer.innerHTML = `
-                    <div class="flex flex-col items-center justify-center py-10 fade-in">
-                        <span class="material-symbols-outlined text-primary text-4xl animate-spin mb-4">autorenew</span>
-                        <p class="text-slate-900 dark:text-white text-lg font-bold">Generando soluciones...</p>
-                        <p class="text-slate-600 dark:text-gray-300 text-sm">Analizando distribución para ${area}m²</p>
-                    </div>
+        allFunctions.forEach(funcName => {
+            const isSelected = selectedFunctions.includes(funcName);
+            const btn = document.createElement('button');
+            
+            if (isSelected) {
+                // Estilo seleccionado (Chip con X)
+                btn.className = "flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary/20 hover:bg-primary/30 pl-4 pr-2 text-primary transition-colors";
+                btn.innerHTML = `
+                    <p class="text-sm font-medium leading-normal">${funcName}</p>
+                    <span class="material-symbols-outlined text-base">close</span>
                 `;
-
-                // Simular retardo de red/IA (1.5 segundos)
-                setTimeout(() => {
-                    const solutions = generateAISolutions(area, selectedFunctions);
-                    renderSolutions(solutions, area, selectedFunctions);
-                }, 1500);
-            });
-
-            // 3. Generador de Lógica "IA" (Simulación basada en reglas)
-            function generateAISolutions(area, functions) {
-                const isSmall = area < 35;
-                const isLarge = area > 70;
-                
-                // Generar títulos y descripciones dinámicas basadas en los inputs
-                let concepts = [];
-
-                // Lógica Concepto 1: Estructural / Zonificación
-                let c1Title = isSmall ? "La Caja Mágica Central" : "Zonificación por Niveles";
-                let c1Desc = isSmall 
-                    ? `Para ${area}m², centraliza los servicios. Un bloque central que contenga baño y almacenamiento, liberando el perímetro para ${functions.join(' y ')}.`
-                    : `Aprovecha el espacio para diferenciar zonas. Crea desniveles ligeros en el suelo para separar visualmente el área de ${functions[0]} de la zona de ${functions[1]} sin usar paredes.`;
-
-                // Lógica Concepto 2: Mobiliario / Flexibilidad
-                let c2Title = "Mobiliario Metamórfico";
-                let c2Desc = `Implementación de mobiliario "transformer". `;
-                if (functions.includes('Dormir') && functions.includes('Estudiar')) {
-                    c2Desc += "Una cama abatible que al cerrarse revela un escritorio amplio. ";
-                } else if (functions.includes('Cocinar') && functions.includes('Comer')) {
-                    c2Desc += "Una isla de cocina con mesa extraíble sobre rieles. ";
-                } else {
-                    c2Desc += "Paneles móviles que ocultan o revelan funciones según la hora del día. ";
-                }
-                c2Desc += "Maximiza el flujo de circulación.";
-
-                // Lógica Concepto 3: Verticalidad / Percepción
-                let c3Title = "Optimización Vertical";
-                let c3Desc = "Uso intensivo de las paredes y altura.";
-                if (functions.includes('Dormir')) {
-                    c3Desc += " Cama en altillo (loft) con almacenamiento en los escalones.";
-                }
-                c3Desc += ` Estanterías perimetrales altas para liberar suelo para ${functions.filter(f => f !== 'Dormir')[0] || 'circulación'}. Iluminación LED integrada para ampliar visualmente el espacio.`;
-
-                return [
-                    { title: c1Title, desc: c1Desc, icon: 'view_quilt' },
-                    { title: c2Title, desc: c2Desc, icon: 'chair' },
-                    { title: c3Title, desc: c3Desc, icon: 'stairs' }
-                ];
+                btn.onclick = () => toggleFunction(funcName);
+            } else {
+                // Estilo no seleccionado (Botón normal)
+                btn.className = "flex h-8 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-[#234823] hover:bg-[#326732] pl-4 pr-4 transition-colors";
+                btn.innerHTML = `<p class="text-white text-sm font-medium leading-normal">${funcName}</p>`;
+                btn.onclick = () => toggleFunction(funcName);
             }
-
-            // 4. Renderizado de Resultados
-            function renderSolutions(solutions, area, funcs) {
-                let htmlContent = `
-                    <div class="w-full text-left fade-in">
-                        <div class="mb-6 border-b border-slate-300 dark:border-[#326744] pb-4">
-                            <h3 class="text-primary font-bold text-xl mb-1">Análisis Completado</h3>
-                            <p class="text-slate-600 dark:text-gray-300 text-sm">
-                                Configuración: <strong>${area}m²</strong> | Funciones: <strong>${funcs.join(', ')}</strong>
-                            </p>
-                        </div>
-                        <div class="space-y-6">
-                `;
-
-                solutions.forEach((sol, index) => {
-                    htmlContent += `
-                        <div class="bg-white dark:bg-[#193322] p-5 rounded-lg border border-slate-200 dark:border-[#326744] shadow-sm hover:border-primary transition-colors">
-                            <div class="flex items-start gap-3">
-                                <div class="bg-slate-100 dark:bg-[#23482f] p-2 rounded-full shrink-0">
-                                    <span class="material-symbols-outlined text-primary">${sol.icon}</span>
-                                </div>
-                                <div>
-                                    <h4 class="text-slate-900 dark:text-white font-bold text-lg mb-2">Opción ${index + 1}: ${sol.title}</h4>
-                                    <p class="text-slate-600 dark:text-gray-300 text-sm leading-relaxed">${sol.desc}</p>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-                });
-
-                htmlContent += `
-                        </div>
-                        <div class="mt-6 text-center">
-                            <button onclick="document.getElementById('generateBtn').click()" class="text-sm text-primary hover:underline font-medium">Regenerar con otros parámetros</button>
-                        </div>
-                    </div>
-                `;
-
-                resultsContainer.innerHTML = htmlContent;
-            }
+            
+            functionsContainer.appendChild(btn);
         });
-    </script>
+    }
+
+    function toggleFunction(name) {
+        if (selectedFunctions.includes(name)) {
+            selectedFunctions = selectedFunctions.filter(f => f !== name);
+        } else {
+            selectedFunctions.push(name);
+        }
+        renderFunctions();
+    }
+
+    // --- LÓGICA PARAMÉTRICA (Simulación AI) ---
+
+    function generateParametricResult(area, funcs) {
+        // Cálculo de variables paramétricas
+        const density = area / funcs.length; // m2 por función
+        const isTight = density < 8; // Muy apretado
+        const isSpacious = density > 15; // Holgado
+
+        // 1. Determinar el "Concepto Base"
+        let conceptText = "";
+        if (isTight) conceptText = "Compacto Transformable";
+        else if (isSpacious) conceptText = "Fluidez Zonificada";
+        else conceptText = "Hibridación Estática";
+
+        // 2. Generar Soluciones
+        // Las soluciones cambian drásticamente según la densidad y las funciones elegidas
+        
+        const solutions = [];
+
+        // Solución A: Enfoque Espacial/Zonificación
+        let solATitle = isTight ? "La Caja de Navaja Suiza" : "Planta Libre con Núcleos";
+        let solADesc = isTight 
+            ? `Dado el área restringida (${area}m²), se propone un mueble central multifuncional que sirva a ${funcs[0]} y ${funcs[1]} simultáneamente. Las funciones secundarias se pliegan en las paredes.` 
+            : `Aprovechando los ${area}m², se establecen islas funcionales para ${funcs.join(' y ')}, definidas por cambios en el pavimento o altura de techo, sin muros ciegos.`;
+
+        // Solución B: Enfoque Temporal (Uso del tiempo)
+        let solBTitle = "Cronotopía (Gestión Temporal)";
+        let overlappingFuncs = funcs.slice(0, 2).join(' + ');
+        let solBDesc = `Fusión programática: El espacio de ${overlappingFuncs} comparte huella. Mediante iluminación domótica y mobiliario sobre rieles, el espacio muta de "modo día" a "modo noche".`;
+
+        // Solución C: Enfoque Vertical/Volumétrico
+        let solCTitle = "Estratificación Vertical";
+        let storageOrBed = funcs.includes('Dormir') ? "la zona de descanso" : "el almacenamiento";
+        let solCDesc = isTight
+            ? `Elevación de ${storageOrBed} (+1.20m) para liberar volumen inferior para ${funcs.filter(f => f !== 'Dormir')[0] || 'Circulación'}. Uso de escalones como almacenamiento activo.`
+            : `Creación de plataformas a desniveles suaves (+30cm) para jerarquizar ${funcs[0]} respecto a ${funcs[1]}, manteniendo visuales largas en todo el apartamento.`;
+
+        return `
+            <div class="fade-in w-full text-left">
+                <div class="mb-6 border-b border-[#326732] pb-4">
+                    <p class="text-primary text-sm font-mono mb-1">INPUT: ${area}m² | ${funcs.length} FUNCIONES</p>
+                    <h3 class="text-2xl font-bold text-white">Concepto Generado: ${conceptText}</h3>
+                    <p class="text-[#92c992] mt-2 text-sm">Índice de Densidad: <span class="text-white font-bold">${density.toFixed(1)} m²/función</span>. 
+                    ${isTight ? "Alta complejidad paramétrica requerida." : "Distribución optimizada por confort."}</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Solución 1 -->
+                    <div class="bg-[#102210] border border-[#326732] p-4 rounded-lg hover:border-primary transition-colors">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="material-symbols-outlined text-primary">architecture</span>
+                            <h4 class="font-bold text-white text-lg">1. ${solATitle}</h4>
+                        </div>
+                        <p class="text-[#EAEAEA] text-sm leading-relaxed">${solADesc}</p>
+                    </div>
+
+                    <!-- Solución 2 -->
+                    <div class="bg-[#102210] border border-[#326732] p-4 rounded-lg hover:border-primary transition-colors">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="material-symbols-outlined text-primary">schedule</span>
+                            <h4 class="font-bold text-white text-lg">2. ${solBTitle}</h4>
+                        </div>
+                        <p class="text-[#EAEAEA] text-sm leading-relaxed">${solBDesc}</p>
+                    </div>
+
+                    <!-- Solución 3 -->
+                    <div class="bg-[#102210] border border-[#326732] p-4 rounded-lg hover:border-primary transition-colors">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="material-symbols-outlined text-primary">layers</span>
+                            <h4 class="font-bold text-white text-lg">3. ${solCTitle}</h4>
+                        </div>
+                        <p class="text-[#EAEAEA] text-sm leading-relaxed">${solCDesc}</p>
+                    </div>
+                </div>
+                
+                <div class="mt-6 p-3 bg-primary/10 rounded border border-primary/20 flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary">smart_toy</span>
+                    <p class="text-xs text-[#92c992]">Análisis generado algorítmicamente basado en restricciones espaciales.</p>
+                </div>
+            </div>
+        `;
+    }
+
+    // --- EVENT LISTENER PRINCIPAL ---
+
+    generateBtn.addEventListener('click', () => {
+        // 1. Obtener valores
+        const area = parseFloat(areaInput.value);
+        
+        // 2. Validación
+        if (!area || area <= 0) {
+            alert("Por favor, introduce un área válida en m².");
+            return;
+        }
+        if (selectedFunctions.length < 2) {
+            alert("Por favor, selecciona al menos 2 funciones.");
+            return;
+        }
+
+        // 3. UI Loading
+        generateBtn.disabled = true;
+        generateBtn.innerHTML = `<span class="material-symbols-outlined animate-spin mr-2">settings</span> Procesando Parámetros...`;
+        resultsContent.innerHTML = ''; // Limpiar
+
+        // 4. Simular retardo de red/cálculo (1.5 segundos)
+        setTimeout(() => {
+            // 5. Generar y mostrar resultados
+            const htmlResult = generateParametricResult(area, selectedFunctions);
+            resultsContent.innerHTML = htmlResult;
+            
+            // Restaurar botón
+            generateBtn.disabled = false;
+            generateBtn.innerHTML = `<span class="truncate">Generar Nuevo Análisis</span>`;
+        }, 1500);
+    });
+
+    // Inicializar UI
+    renderFunctions();
+
+</script>
 </body>
 </html>
